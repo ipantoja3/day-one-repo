@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The World Cup — A History, 1930 to 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #16223c;
+    --navy-deep: #101a2e;
+    --cream: #f6efe0;
+    --coral: #ef5b4e;
+    --coral-deep: #d6432f;
+    --gold: #f2b134;
+    --teal: #2a9d8f;
+    --ink: #16223c;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- HEADER ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6vw;
+    background: var(--navy);
+    color: var(--cream);
+    border-bottom: 3px solid var(--coral);
+  }
+
+  .wordmark {
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .wordmark svg { width: 26px; height: 26px; }
+
+  nav a {
+    text-decoration: none;
+    margin-left: 26px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  nav a:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    background: var(--navy);
+    color: var(--cream);
+    overflow: hidden;
+    padding: 9vh 6vw 10vh;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 640px;
+  }
+
+  .hero .eyebrow { color: var(--gold); margin-bottom: 18px; }
+
+  .hero h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(42px, 6.4vw, 82px);
+    line-height: 0.98;
+    margin: 0 0 24px;
+    text-transform: uppercase;
+  }
+  .hero h1 .hl { color: var(--coral); }
+
+  .hero p.lede {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    max-width: 46ch;
+    color: #d6dae6;
+    margin: 0 0 34px;
+  }
+
+  .scorebug {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    background: var(--coral);
+    color: var(--navy-deep);
+    font-weight: 700;
+    padding: 12px 20px;
+    letter-spacing: 0.03em;
+  }
+
+  .globe-wrap {
+    position: absolute;
+    right: -6vw;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(48vw, 560px);
+    opacity: 0.95;
+    z-index: 1;
+  }
+  @media (max-width: 900px) {
+    .globe-wrap { display: none; }
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section {
+    padding: 9vh 6vw;
+  }
+  .section-inner { max-width: 1180px; margin: 0 auto; }
+
+  h2.section-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(28px, 3.6vw, 46px);
+    margin: 6px 0 20px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .lead-text {
+    max-width: 66ch;
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+  }
+
+  .origins {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 50px;
+    align-items: center;
+  }
+  .origins .ball-art { width: 100%; max-width: 240px; justify-self: center; }
+  @media (max-width: 800px) {
+    .origins { grid-template-columns: 1fr; }
+    .origins .ball-art { max-width: 160px; }
+  }
+
+  /* ---------- CHAMPIONS (dark block) ---------- */
+  .champions-block {
+    background: var(--navy);
+    color: var(--cream);
+  }
+  .champions-block .eyebrow { color: var(--gold); }
+
+  .fixture-list { margin-top: 30px; border-top: 1px solid rgba(246,239,224,0.25); }
+
+  .fixture-head, .fixture-row {
+    display: grid;
+    grid-template-columns: 18px 64px 1.3fr 1.5fr 1fr 1.3fr;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 10px;
+  }
+  .fixture-head {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9aa4bb;
+    border-bottom: 1px solid rgba(246,239,224,0.25);
+  }
+  .fixture-row {
+    font-size: 14.5px;
+    border-bottom: 1px solid rgba(246,239,224,0.12);
+    transition: background 0.2s ease;
+  }
+  .fixture-row:hover { background: rgba(246,239,224,0.06); }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.sa { background: var(--coral); }
+  .dot.eu { background: var(--gold); }
+  .dot.na { background: var(--teal); }
+  .dot.as { background: #8b7ff0; }
+
+  .fixture-row .year { font-family: 'Space Mono', monospace; color: var(--gold); font-weight: 700; }
+  .fixture-row .champ { font-weight: 700; }
+  .fixture-row .score { font-family: 'Space Mono', monospace; }
+  .fixture-row .runner { color: #b8c0d4; }
+  .fixture-row.current { background: rgba(242,177,52,0.14); }
+  .fixture-row.current .champ::after {
+    content: "2ND TITLE";
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--navy-deep);
+    background: var(--gold);
+    padding: 2px 7px;
+    margin-left: 10px;
+    letter-spacing: 0.05em;
+  }
+  .legend {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: #9aa4bb;
+    letter-spacing: 0.04em;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+
+  /* ---------- RECORDS (trading cards) ---------- */
+  .records-block { background: var(--cream); }
+  .records-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+  }
+  .record-card {
+    position: relative;
+    padding: 26px 20px 22px;
+    border-radius: 4px;
+    overflow: hidden;
+    color: var(--cream);
+    transition: transform 0.2s ease;
+  }
+  .record-card:hover { transform: translateY(-6px); }
+  .record-card:nth-child(4n+1) { background: var(--navy); }
+  .record-card:nth-child(4n+2) { background: var(--coral); }
+  .record-card:nth-child(4n+3) { background: var(--teal); }
+  .record-card:nth-child(4n+4) { background: #3d3468; }
+
+  .record-card .count {
+    font-family: 'Anton', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+  }
+  .record-card .team { font-weight: 700; margin-top: 8px; font-size: 16px; }
+  .record-card .years {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    opacity: 0.8;
+    margin-top: 8px;
+  }
+  .record-card svg.watermark {
+    position: absolute;
+    right: -18px;
+    bottom: -18px;
+    width: 90px;
+    height: 90px;
+    opacity: 0.18;
+  }
+
+  @media (max-width: 900px) { .records-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ---------- 2026 SPOTLIGHT ---------- */
+  .spotlight-block {
+    background: var(--coral);
+    color: var(--navy-deep);
+    position: relative;
+    overflow: hidden;
+  }
+  .spotlight-block .eyebrow { color: var(--navy-deep); }
+  .spotlight {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 34px;
+    align-items: center;
+    margin-top: 30px;
+  }
+  .spotlight .scoreline {
+    font-family: 'Anton', sans-serif;
+    font-size: 40px;
+    text-align: center;
+    background: var(--navy-deep);
+    color: var(--gold);
+    padding: 22px 10px;
+    border-radius: 4px;
+  }
+  .spotlight .scoreline small {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: #d6dae6;
+    margin-top: 8px;
+  }
+  .spotlight p { font-family: 'Fraunces', serif; font-size: 17px; margin: 0 0 12px; max-width: 62ch; }
+  .spotlight p:last-child { margin-bottom: 0; }
+
+  .confetti {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  @media (max-width: 700px) {
+    .spotlight { grid-template-columns: 1fr; }
+  }
+
+  footer {
+    padding: 26px 6vw 40px;
+    background: var(--navy-deep);
+    color: #9aa4bb;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+  }
+  footer a { color: var(--gold); }
+
+  @media (max-width: 760px) {
+    .fixture-head { display: none; }
+    .fixture-row {
+      grid-template-columns: 18px 1fr 1fr;
+      grid-template-areas: "dot year score" "champ champ champ" "runner runner runner";
+      row-gap: 4px;
+    }
+    .fixture-row .dot { grid-area: dot; }
+    .fixture-row .year { grid-area: year; }
+    .fixture-row .score { grid-area: score; text-align: right; }
+    .fixture-row .champ { grid-area: champ; }
+    .fixture-row .runner { grid-area: runner; font-size: 13px; }
+    nav a { margin-left: 14px; }
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--coral);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wordmark">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="20" r="18" fill="none" stroke="#f6efe0" stroke-width="2"/>
+      <polygon points="20,10 24,17 20,24 16,17" fill="#ef5b4e"/>
+      <polygon points="20,10 24,17 30,15 27,9" fill="#f6efe0" opacity="0.9"/>
+      <polygon points="20,24 24,17 30,15 32,23 25,29" fill="#f2b134" opacity="0.85"/>
+    </svg>
+    World Cup <span style="color:#ef5b4e">Archive</span>
+  </div>
+  <nav>
+    <a href="#origins">Origins</a>
+    <a href="#champions">Champions</a>
+    <a href="#records">Records</a>
+    <a href="#2026">2026</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">23 editions · 1930—2026</div>
+    <h1>One trophy.<br>Ninety-six years<br>of <span class="hl">history.</span></h1>
+    <p class="lede">From Uruguay's inaugural tournament in 1930 to Spain's second title in the first 48-team edition, co-hosted across three countries.</p>
+    <div class="scorebug">EST. 1930 · MONTEVIDEO, URUGUAY</div>
+  </div>
+
+  <svg class="globe-wrap" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="150" fill="none" stroke="#3a4a6b" stroke-width="1.5"/>
+    <ellipse cx="200" cy="200" rx="150" ry="55" fill="none" stroke="#3a4a6b" stroke-width="1"/>
+    <ellipse cx="200" cy="200" rx="150" ry="110" fill="none" stroke="#3a4a6b" stroke-width="1"/>
+    <ellipse cx="200" cy="200" rx="55" ry="150" fill="none" stroke="#3a4a6b" stroke-width="1"/>
+    <ellipse cx="200" cy="200" rx="110" ry="150" fill="none" stroke="#3a4a6b" stroke-width="1"/>
+    <line x1="50" y1="200" x2="350" y2="200" stroke="#3a4a6b" stroke-width="1"/>
+    <!-- host city routes -->
+    <path d="M 130 260 Q 200 150 230 120" fill="none" stroke="#f2b134" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <path d="M 230 120 Q 260 200 300 240" fill="none" stroke="#ef5b4e" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <path d="M 300 240 Q 220 280 150 180" fill="none" stroke="#2a9d8f" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <path d="M 150 180 Q 100 120 230 120" fill="none" stroke="#8b7ff0" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <circle cx="130" cy="260" r="6" fill="#ef5b4e"/>
+    <circle cx="230" cy="120" r="6" fill="#f2b134"/>
+    <circle cx="300" cy="240" r="6" fill="#2a9d8f"/>
+    <circle cx="150" cy="180" r="6" fill="#8b7ff0"/>
+    <circle cx="200" cy="200" r="6" fill="#f6efe0"/>
+  </svg>
+</section>
+
+<section id="origins" class="origins">
+  <div class="section-inner" style="display:contents">
+    <div>
+      <div class="eyebrow" style="color:var(--coral)">Where it started</div>
+      <h2 class="section-title">1930 — The First Cup</h2>
+      <p class="lead-text">Uruguay hosted the inaugural World Cup in 1930, chosen in part because the team had won Olympic football gold in 1924 and 1928, and because the country was marking the centennial of its independence. Just 13 teams entered, mostly from South America and Europe — a long transatlantic voyage kept many European sides away. Uruguay went on to beat Argentina 4–2 in the final in Montevideo. The tournament has run every four years since, apart from 1942 and 1946, when the Second World War forced its cancellation. It has grown from those 13 teams to 48 starting in 2026, and is now the most-watched sporting event on Earth.</p>
+    </div>
+    <svg class="ball-art" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="90" fill="var(--navy)"/>
+      <polygon points="100,55 122,71 114,97 86,97 78,71" fill="var(--cream)"/>
+      <polygon points="100,55 122,71 145,60 132,35" fill="var(--coral)"/>
+      <polygon points="100,55 78,71 55,60 68,35" fill="var(--gold)"/>
+      <polygon points="122,71 114,97 140,115 155,90" fill="var(--teal)"/>
+      <polygon points="78,71 86,97 60,115 45,90" fill="#8b7ff0"/>
+      <polygon points="86,97 114,97 125,130 100,148 75,130" fill="var(--cream)"/>
+    </svg>
+  </div>
+</section>
+
+<section id="champions" class="champions-block">
+  <div class="section-inner">
+    <div class="eyebrow">Every final, 1930–2026</div>
+    <h2 class="section-title">Champions</h2>
+    <div class="fixture-list">
+      <div class="fixture-head">
+        <span></span><span>Year</span><span>Host</span><span>Champion</span><span>Score</span><span>Runner-up</span>
+      </div>
+      <div class="fixture-row"><span class="dot sa"></span><span class="year">1930</span><span>Uruguay</span><span class="champ">Uruguay</span><span class="score">4–2</span><span class="runner">Argentina</span></div>
+      <div class="fixture-row"><span class="dot eu"></span><span class="year">1934</span><span>Italy</span><span class="champ">Italy</span><span class="score">2–1 aet</span><span class="runner">Czechoslovakia</span></div>
+      <div class="fixture-row"><span class="dot eu"></span><span class="year">1938</span><span>France</span><span class="champ">Italy</span><span class="score">4–2</span><span class="runner">Hungary</span></div>
+      <div class="fixture-row"><span class="dot sa"></span><span class="year">1950</span><span>Brazil</span><span class="champ">Uruguay</span><span class="score">2–1</span><span class="runner">Brazil</span></div>
+      <div class="fixture-row"><span class="dot eu"></span><span class="year">1954</span><span>Switzerland</span><span class="champ">West Germany</span><span class="score">3–2</span><span class="runner">Hungary</span></div>
+      <div class="fixture-row"><span class="dot eu"></span><span class="year">1958</span><span>Sweden</span><span class="champ">Brazil</span><span class="score">5–2</span><span class="runner">Sweden</span></div>
+      <div class="fixture-row"><span class="dot sa"></span><span class="year">1962</span><span>Chile</span><span class="champ">Brazil</span><span class="score">3–1</span><span class="runner">Czechoslovakia</span></div>
+      <div class="fixture-row"><span class="dot eu"></span><span class="year">1966</span><span>England</span><span class="champ">England</span><span class="score">4–2 aet</span><span class="runner">West Germany</span></div>
+      <div class="fixture-row"><span class="dot na"></span><span class="year">1970</span><span>Mexico</span><span class="champ">Brazil</span><span class="score">4–1</span><span class="runner">Italy</span></div>
+      <div class="fixture-row"><span class="dot eu"></span><span class="year">1974</span><span>West Germany</span><span class="champ">West Germany</span><span class="score">2–1</span><span class="runner">Netherlands</span></div>
+      <div class="fixture-row"><span class="dot sa"></span><span class="year">1978</span><span>Argentina</span><span class="champ">Argentina</span><span class="score">3–1 aet</span><span class="runner">Netherlands</span></div>
+      <div class="fixture-row"><span class="dot eu"></span><span class="year">1982</span><span>Spain</span><span class="champ">Italy</span><span class="score">3–1</span><span class="runner">West Germany</span></div>
+      <div class="fixture-row"><span class="dot na"></span><span class="year">1986</span><span>Mexico</span><span class="champ">Argentina</span><span class="score">3–2</span><span class="runner">West Germany</span></div>
+      <div class="fixture-row"><span class="dot eu"></span><span class="year">1990</span><span>Italy</span><span class="champ">West Germany</span><span class="score">1–0</span><span class="runner">Argentina</span></div>
+      <div class="fixture-row"><span class="dot na"></span><span class="year">1994</span><span>United States</span><span class="champ">Brazil</span><span class="score">0–0 pens</span><span class="runner">Italy</span></div>
+      <div class="fixture-row"><span class="dot eu"></span><span class="year">1998</span><span>France</span><span class="champ">France</span><span class="score">3–0</span><span class="runner">Brazil</span></div>
+      <div class="fixture-row"><span class="dot as"></span><span class="year">2002</span><span>Japan / S. Korea</span><span class="champ">Brazil</span><span class="score">2–0</span><span class="runner">Germany</span></div>
+      <div class="fixture-row"><span class="dot eu"></span><span class="year">2006</span><span>Germany</span><span class="champ">Italy</span><span class="score">1–1 pens</span><span class="runner">France</span></div>
+      <div class="fixture-row"><span class="dot eu"></span><span class="year">2010</span><span>South Africa</span><span class="champ">Spain</span><span class="score">1–0 aet</span><span class="runner">Netherlands</span></div>
+      <div class="fixture-row"><span class="dot sa"></span><span class="year">2014</span><span>Brazil</span><span class="champ">Germany</span><span class="score">1–0 aet</span><span class="runner">Argentina</span></div>
+      <div class="fixture-row"><span class="dot eu"></span><span class="year">2018</span><span>Russia</span><span class="champ">France</span><span class="score">4–2</span><span class="runner">Croatia</span></div>
+      <div class="fixture-row"><span class="dot as"></span><span class="year">2022</span><span>Qatar</span><span class="champ">Argentina</span><span class="score">3–3 pens</span><span class="runner">France</span></div>
+      <div class="fixture-row current"><span class="dot na"></span><span class="year">2026</span><span>USA / Canada / Mexico</span><span class="champ">Spain</span><span class="score">1–0 aet</span><span class="runner">Argentina</span></div>
+    </div>
+    <div class="legend">
+      <span><span class="dot sa"></span> South America</span>
+      <span><span class="dot eu"></span> Europe</span>
+      <span><span class="dot na"></span> North America</span>
+      <span><span class="dot as"></span> Asia</span>
+    </div>
+  </div>
+</section>
+
+<section id="records" class="records-block">
+  <div class="section-inner">
+    <div class="eyebrow" style="color:var(--coral)">Most decorated</div>
+    <h2 class="section-title">All-Time Titles</h2>
+    <div class="records-grid">
+      <div class="record-card">
+        <svg class="watermark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#f6efe0"/></svg>
+        <div class="count">5</div>
+        <div class="team">Brazil</div>
+        <div class="years">1958 · 1962 · 1970 · 1994 · 2002</div>
+      </div>
+      <div class="record-card">
+        <svg class="watermark" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" fill="#16223c"/></svg>
+        <div class="count">4</div>
+        <div class="team">Germany</div>
+        <div class="years">1954 · 1974 · 1990 · 2014</div>
+      </div>
+      <div class="record-card">
+        <svg class="watermark" viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="#f6efe0"/></svg>
+        <div class="count">4</div>
+        <div class="team">Italy</div>
+        <div class="years">1934 · 1938 · 1982 · 2006</div>
+      </div>
+      <div class="record-card">
+        <svg class="watermark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#f6efe0"/></svg>
+        <div class="count">3</div>
+        <div class="team">Argentina</div>
+        <div class="years">1978 · 1986 · 2022</div>
+      </div>
+      <div class="record-card">
+        <svg class="watermark" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" fill="#f6efe0"/></svg>
+        <div class="count">2</div>
+        <div class="team">Uruguay</div>
+        <div class="years">1930 · 1950</div>
+      </div>
+      <div class="record-card">
+        <svg class="watermark" viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="#16223c"/></svg>
+        <div class="count">2</div>
+        <div class="team">France</div>
+        <div class="years">1998 · 2018</div>
+      </div>
+      <div class="record-card">
+        <svg class="watermark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#16223c"/></svg>
+        <div class="count">2</div>
+        <div class="team">Spain</div>
+        <div class="years">2010 · 2026</div>
+      </div>
+      <div class="record-card">
+        <svg class="watermark" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" fill="#f6efe0"/></svg>
+        <div class="count">1</div>
+        <div class="team">England</div>
+        <div class="years">1966</div>
+      </div>
+    </div>
+    <p class="lead-text" style="margin-top:26px">Brazil is the only team to have played in every World Cup. Brazil's Pelé is the only player to win the tournament three times, in 1958, 1962, and 1970.</p>
+  </div>
+</section>
+
+<section id="2026" class="spotlight-block">
+  <svg class="confetti" viewBox="0 0 800 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="60" y="40" width="14" height="14" fill="#f2b134" transform="rotate(20 67 47)"/>
+    <rect x="140" y="300" width="10" height="10" fill="#16223c" transform="rotate(-15 145 305)"/>
+    <circle cx="220" cy="60" r="7" fill="#f6efe0"/>
+    <rect x="320" y="330" width="12" height="12" fill="#2a9d8f" transform="rotate(35 326 336)"/>
+    <circle cx="420" cy="50" r="6" fill="#16223c"/>
+    <rect x="500" y="310" width="10" height="10" fill="#f6efe0" transform="rotate(10 505 315)"/>
+    <circle cx="600" cy="70" r="8" fill="#f2b134"/>
+    <rect x="700" y="290" width="14" height="14" fill="#16223c" transform="rotate(-20 707 297)"/>
+    <circle cx="750" cy="40" r="6" fill="#2a9d8f"/>
+    <rect x="30" y="200" width="10" height="10" fill="#f6efe0" transform="rotate(25 35 205)"/>
+    <circle cx="770" cy="200" r="7" fill="#16223c"/>
+  </svg>
+  <div class="section-inner spotlight">
+    <div class="scoreline">1–0<small>AET</small></div>
+    <div>
+      <div class="eyebrow">The most recent tournament</div>
+      <h2 class="section-title" style="margin-top:2px">2026 — The 48-Team Era</h2>
+      <p>The 2026 World Cup was the 23rd edition of the tournament and the first ever co-hosted by three countries — the United States, Canada, and Mexico. It was also the first to expand the field to 48 teams, up from 32, making it the largest World Cup held to date.</p>
+      <p>Spain beat three-time champions Argentina 1–0 in extra time in the final at MetLife Stadium in New Jersey, with the winning goal scored by Ferran Torres. It was Spain's second World Cup title, sixteen years after their first in 2010.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>World Cup Archive</span>
+  <a href="before.html">See the unstyled first draft</a>
+</footer>
+
+</body>
+</html>
